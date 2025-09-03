@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Details</title>
+</head>
+<body>
+    <h1>Passenger Details</h1>
+    {% if passengers %}
+        <table>
+            <thead>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Reward Points</th>
+            </thead>
+        </table><br>
+
+        {% for passenger in passengers %}
+        <tr>
+            {% if passenger.firstName %}
+                <td>{{passenger.firstName}}</td>
+            {% else %}
+                <td>NA</td>
+            {% endif %}
+            {% if passenger.lastName %}
+                <td>{{passenger.lastName}}</td>
+            {% else %}
+                <td>NA</td>
+            {% endif %}
+            {% if passenger.email %}
+                <td>{{passenger.email}}</td>
+            {% else %}
+                <td>NA</td>
+            {% endif %}
+            {% if passenger.rewardPoints %}
+                <td>{{passenger.rewardPoints}}</td>
+            {% else %}
+                <td>NA</td>
+            {% endif %}
+        </tr><br><br>
+        {% endfor %}
+    
+    {% else %}
+    <p>No data available</p>
+    {% endif %}
+</body>
+</html>
